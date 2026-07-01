@@ -1,0 +1,16 @@
+---
+/**
+ * Reusable section header: a small teal number/label above a display-serif
+ * heading. Used for every content section on the long-scroll page.
+ */
+export interface Props {
+  eyebrow: string;
+  title: string;
+}
+const { eyebrow, title } = Astro.props;
+---
+
+<div class="mb-10 md:mb-14" data-reveal>
+  <p class="eyebrow">{eyebrow}</p>
+  <h2 class="h-display text-3xl md:text-4xl mt-3">{title}</h2>
+</div>

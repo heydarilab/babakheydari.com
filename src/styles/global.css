@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* -----------------------------------------------------------------
+   babakheydari.com — global styles.
+   Palette and typography live in tailwind.config.mjs.
+   ----------------------------------------------------------------- */
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-cream text-ink font-sans;
+  font-feature-settings: "ss01", "kern", "liga";
+}
+
+::selection {
+  background: theme("colors.teal.soft");
+  color: theme("colors.ink.DEFAULT");
+}
+
+.h-display {
+  @apply font-display font-medium tracking-tight text-ink;
+  font-feature-settings: "ss01", "ss02", "lnum";
+  font-optical-sizing: auto;
+}
+
+.eyebrow {
+  @apply font-sans uppercase text-xs font-semibold tracking-eyebrow text-teal;
+}
+
+.hairline {
+  border-color: theme("colors.rule");
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid theme("colors.teal.DEFAULT");
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Scroll-reveal — used sparingly. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 700ms theme("transitionTimingFunction.editorial"),
+    transform 700ms theme("transitionTimingFunction.editorial");
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Nav underline for active section */
+.nav-link {
+  @apply relative text-ink-soft hover:text-ink transition-colors;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1.5px;
+  background: theme("colors.teal.DEFAULT");
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 250ms theme("transitionTimingFunction.editorial");
+}
+.nav-link[aria-current="true"] {
+  @apply text-ink;
+}
+.nav-link[aria-current="true"]::after,
+.nav-link:hover::after {
+  transform: scaleX(1);
+}
+
+/* Editorial link style used within body prose */
+.link-editorial {
+  @apply text-teal underline decoration-teal/40 underline-offset-2 hover:decoration-teal transition;
+}
+
+@media print {
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+}

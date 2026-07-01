@@ -1,0 +1,66 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+
+const roles = [
+  {
+    role: "Associate Chair of Graduate Studies, Department of Mechanical and Industrial Engineering, Northeastern University",
+    dates: "2025 — present",
+  },
+  {
+    role: "Program Co-Director, MS in Engineering Management, Northeastern University",
+    dates: "2021 — present",
+  },
+  {
+    role: "Chair, Scientific Advisory Committee, Singapore-ETH Future Resilient Systems",
+    dates: "2020 — 2025",
+  },
+  {
+    role: "President and Chair of the Executive Committee, Council of Engineering Systems Universities (CESUN)",
+    dates: "2021 — 2023",
+  },
+  {
+    role: "Associate Editor, ASME Journal of Mechanical Design",
+    dates: "2019 — present",
+  },
+  {
+    role: "Associate Editor, Wiley Systems Engineering Journal",
+    dates: "2015 — present",
+  },
+  {
+    role: "Guest Associate Editor (Lead), Special Issue on Design of Sociotechnical Systems, ASME Journal of Mechanical Design",
+    dates: "2020 — 2021",
+  },
+  {
+    role: "Guest Associate Editor, Special Issue on Networks and Graphs for Engineering Systems and Design, ASME JCISE",
+    dates: "2024 — 2025",
+  },
+];
+---
+
+<section id="leadership" class="scroll-mt-20 py-16 md:py-24">
+  <div class="max-w-page mx-auto px-6 md:px-10">
+    <SectionHeader eyebrow="03 — Academic Leadership" title="Academic Leadership" />
+
+    <p class="max-w-prose text-base md:text-lg text-ink-soft leading-relaxed" data-reveal>
+      Alongside research and teaching, I hold several editorial and academic
+      leadership roles.
+    </p>
+
+    <ul class="mt-10 md:mt-14 divide-y divide-rule/70 border-t border-rule/70">
+      {
+        roles.map((r, i) => (
+          <li
+            class="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-2 md:gap-8 py-5"
+            data-reveal
+            style={`--reveal-delay: ${Math.min(i * 40, 320)}ms`}
+          >
+            <p class="text-ink leading-snug">{r.role}</p>
+            <p class="font-mono text-sm text-ink-muted md:text-right whitespace-nowrap">
+              {r.dates}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

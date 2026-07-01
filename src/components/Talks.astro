@@ -1,0 +1,101 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+
+const talks = [
+  {
+    title: "Integrating AI in Dynamic Modeling",
+    context: "Plenary, International System Dynamics Conference",
+    year: "2025",
+    href: "https://www.youtube.com/watch?v=8rm1sKdUznE",
+  },
+  {
+    title:
+      "Integrating AI, Sociotechnical System Models, and Governance",
+    context: "Invited talk",
+    year: "2026",
+    href: "https://www.youtube.com/watch?v=SAask0xxjaQ",
+  },
+];
+
+const honors = [
+  "Invited Plenary Speaker, International Conference on System Dynamics, Boston (2025)",
+  "Best Conference Presentation Award, CESUN (2025)",
+  "Keynote Speaker, International Conference on Resilient Systems, Mexico City (2023)",
+  "NSF CAREER Award (2016)",
+  "College of Engineering Faculty Fellow, Northeastern University (2022–2025)",
+];
+
+const media = [
+  {
+    outlet: "Scientific American",
+    detail: "coverage of research on strategic behavior of large language models",
+  },
+  {
+    outlet: "NPR, WIRED, Boston Globe, EuroNews",
+    detail: "coverage of research on Airbnb and neighborhood crime",
+  },
+  {
+    outlet: "The New York Times, Stat News, National Review, Boston.com",
+    detail:
+      "coverage of research on early COVID-19 policy effects (featured by the U.S. Surgeon General)",
+  },
+];
+---
+
+<section id="talks" class="scroll-mt-20 py-16 md:py-24">
+  <div class="max-w-page mx-auto px-6 md:px-10">
+    <SectionHeader eyebrow="06 — Talks & Media" title="Talks & Media" />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16">
+      <div data-reveal>
+        <h3 class="eyebrow">Recent Talks</h3>
+        <ul class="mt-4 space-y-5">
+          {
+            talks.map((t) => (
+              <li class="border-t border-rule/70 pt-4">
+                <a
+                  href={t.href}
+                  target="_blank"
+                  rel="noopener"
+                  class="link-editorial no-underline hover:underline font-medium"
+                >
+                  {t.title}
+                </a>
+                <p class="text-sm text-ink-soft mt-1">
+                  {t.context} · {t.year}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div data-reveal style="--reveal-delay: 100ms">
+        <h3 class="eyebrow">Selected Honors and Speaking</h3>
+        <ul class="mt-4 space-y-3">
+          {
+            honors.map((h) => (
+              <li class="border-t border-rule/70 pt-3 text-ink leading-snug">
+                {h}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-16" data-reveal>
+      <h3 class="eyebrow">Media Coverage</h3>
+      <ul class="mt-4 space-y-3 max-w-3xl">
+        {
+          media.map((m) => (
+            <li class="border-t border-rule/70 pt-3 text-ink leading-snug">
+              <span class="font-medium">{m.outlet}</span>
+              <span class="text-ink-soft"> — {m.detail}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>

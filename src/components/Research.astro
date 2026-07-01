@@ -1,0 +1,53 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+
+const themes = [
+  {
+    title: "Human-AI and Multi-Agent Systems",
+    body: "Strategic behavior of AI agents; information and network design for hybrid human-AI systems.",
+  },
+  {
+    title: "Adaptive Information and Network Architecture",
+    body: "How network structure and information flow shape collective behavior, and how a manager with limited authority can steer these systems.",
+  },
+  {
+    title: "Platform Economics and Generative AI Sustainability",
+    body: "Dynamics of digital platforms in the era of AI substitution; conditions for platform fragility and directional value flow.",
+  },
+  {
+    title: "Resilience and Decentralized Recovery",
+    body: "Bottom-up recovery in sociotechnical systems; the interplay of top-down policy with emergent adaptation, including epidemic modeling.",
+  },
+];
+---
+
+<section id="research" class="scroll-mt-20 py-16 md:py-24">
+  <div class="max-w-page mx-auto px-6 md:px-10">
+    <SectionHeader eyebrow="01 — Research" title="Research" />
+
+    <p class="max-w-prose text-base md:text-lg text-ink-soft leading-relaxed" data-reveal>
+      My current research spans four connected threads. The common thread is
+      that in each, formal modeling and computational methods are put in
+      service of design and governance questions that don't reduce to any one
+      discipline.
+    </p>
+
+    <div class="mt-10 md:mt-14 grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-8">
+      {
+        themes.map((t, i) => (
+          <article
+            class="border-t border-rule/70 pt-5"
+            data-reveal
+            style={`--reveal-delay: ${i * 80}ms`}
+          >
+            <p class="font-mono text-xs text-teal">
+              0{i + 1}
+            </p>
+            <h3 class="h-display text-xl md:text-2xl mt-2">{t.title}</h3>
+            <p class="mt-3 text-ink-soft leading-relaxed">{t.body}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

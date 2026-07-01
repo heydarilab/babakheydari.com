@@ -1,0 +1,161 @@
+---
+import SectionHeader from "./SectionHeader.astro";
+
+type Author = { name: string; me?: boolean };
+type Pub = {
+  authors: Author[];
+  year: string;
+  title: string;
+  venue: string;
+  link?: string;
+  note?: string;
+};
+
+const pubs: Pub[] = [
+  {
+    authors: [{ name: "Heydari, B.", me: true }],
+    year: "Under review",
+    title:
+      "The Direction of Value Flow: A Theory of Platform Fragility under AI Substitution",
+    venue: "Management Science",
+  },
+  {
+    authors: [
+      { name: "Heydari, B.", me: true },
+      { name: "Chattopadhyay, S." },
+      { name: "Padhee, S." },
+      { name: "Karim, S." },
+    ],
+    year: "2025",
+    title:
+      "Core or Periphery: Examining Where to Allocate Heterogeneous Inventors and the Impact on Firms' Innovation",
+    venue: "Strategic Management Journal",
+    link: "https://doi.org/10.1002/smj.70005",
+  },
+  {
+    authors: [
+      { name: "Chen, Q." },
+      { name: "Ilami, S." },
+      { name: "Lore, N." },
+      { name: "Heydari, B.", me: true },
+    ],
+    year: "2026",
+    title:
+      "Adaptive Information Modulation: Designing Governance Mechanisms for Multi-Agent AI Systems",
+    venue: "ASME Journal of Mechanical Design",
+    link: "https://doi.org/10.1115/1.4070755",
+  },
+  {
+    authors: [{ name: "Chen, Q." }, { name: "Heydari, B.", me: true }],
+    year: "2026",
+    title:
+      "Architecting Adaptive Networks: Reinforcement Learning with Generative Policies for Multi-Agent Governance",
+    venue: "ASME Journal of Mechanical Design",
+    link: "https://doi.org/10.1115/1.4068796",
+  },
+  {
+    authors: [{ name: "Lore, N." }, { name: "Heydari, B.", me: true }],
+    year: "2024",
+    title:
+      "Strategic Behavior of Large Language Models: Game Structure vs. Contextual Framing",
+    venue: "Scientific Reports",
+    link: "https://doi.org/10.1038/s41598-024-69032-z",
+  },
+  {
+    authors: [{ name: "Cao, Q." }, { name: "Heydari, B.", me: true }],
+    year: "2022",
+    title:
+      "Micro-level Social Contact Patterns and the Success of COVID-19 Policies",
+    venue: "Nature Computational Science, 2(9), 595–604",
+    link: "https://doi.org/10.1038/s43588-022-00314-0",
+  },
+  {
+    authors: [{ name: "Maddah, N." }, { name: "Heydari, B.", me: true }],
+    year: "2024",
+    title: "Decentralized Recovery of Resilient Network Systems",
+    venue: "Reliability Engineering and System Safety",
+    link: "https://doi.org/10.1016/j.ress.2024.110085",
+  },
+];
+---
+
+<section id="publications" class="scroll-mt-20 py-16 md:py-24">
+  <div class="max-w-page mx-auto px-6 md:px-10">
+    <SectionHeader
+      eyebrow="05 — Selected Publications"
+      title="Selected Publications"
+    />
+
+    <p class="max-w-prose text-base md:text-lg text-ink-soft leading-relaxed" data-reveal>
+      A selection of recent work; see Google Scholar for the full list.
+    </p>
+
+    <ol class="mt-10 md:mt-14 space-y-6 md:space-y-7 counter-reset-none">
+      {
+        pubs.map((p, i) => (
+          <li
+            class="grid grid-cols-[2.5rem_1fr] gap-x-3 md:gap-x-5 border-t border-rule/70 pt-5"
+            data-reveal
+            style={`--reveal-delay: ${Math.min(i * 40, 240)}ms`}
+          >
+            <span class="font-mono text-sm text-ink-muted pt-1">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <div>
+              <p class="text-ink leading-relaxed">
+                {p.authors.map((a, ai) => (
+                  <>
+                    {a.me ? <strong class="text-ink">{a.name}</strong> : a.name}
+                    {ai < p.authors.length - 1 ? ", " : ""}
+                  </>
+                ))}
+                {" ("}
+                {p.year}
+                {"). "}
+                {p.link ? (
+                  <a
+                    href={p.link}
+                    class="link-editorial"
+                    rel="noopener"
+                    target="_blank"
+                  >
+                    {p.title}
+                  </a>
+                ) : (
+                  <span class="italic">{p.title}</span>
+                )}
+                {". "}
+                <span class="text-ink-soft">{p.venue}</span>
+                {p.venue.endsWith(".") ? "" : "."}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-14" data-reveal>
+      <h3 class="eyebrow">Book</h3>
+      <p class="mt-4 text-ink leading-relaxed border-t border-rule/70 pt-4 max-w-prose">
+        <strong>Heydari, B.</strong>, Ergun, O., Dyal-Chand, R., & Bart, Y.
+        (Eds.). (2023).
+        <span class="italic">
+          Re-Engineering the Sharing Economy: Design, Policy, and Regulation.
+        </span>
+        Cambridge University Press.
+      </p>
+    </div>
+
+    <p class="mt-10" data-reveal>
+      <a
+        href="https://scholar.google.com/citations?user=JT9g8lAAAAAJ&hl=en"
+        class="link-editorial inline-flex items-center gap-2 no-underline hover:underline"
+        rel="noopener"
+        target="_blank"
+      >
+        See all publications on Google Scholar
+        <span aria-hidden="true">→</span>
+      </a>
+    </p>
+  </div>
+</section>

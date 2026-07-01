@@ -1,0 +1,101 @@
+---
+/**
+ * Hero / About section. Text left (roughly 60%), headshot right (~40%).
+ * Stacks on mobile. No color hero, no animation — just typography.
+ */
+const inlineLinks = [
+  {
+    href: "https://scholar.google.com/citations?user=JT9g8lAAAAAJ&hl=en",
+    label: "Google Scholar",
+    external: true,
+  },
+  { href: "mailto:heydari@northeastern.edu", label: "Email", external: false },
+  { href: "/cv/Heydari_CV.pdf", label: "CV", external: true },
+  {
+    href: "https://coe.northeastern.edu/people/heydari-babak/",
+    label: "Northeastern",
+    external: true,
+  },
+  {
+    href: "https://www.networkscienceinstitute.org/people/babak-heydari",
+    label: "Network Science Institute",
+    external: true,
+  },
+];
+---
+
+<section
+  id="about"
+  class="scroll-mt-20 pt-16 md:pt-24 pb-20 md:pb-28"
+>
+  <div class="max-w-page mx-auto px-6 md:px-10">
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-10 md:gap-14 items-start">
+      <div class="md:col-span-3" data-reveal>
+        <h1 class="h-display text-5xl md:text-6xl lg:text-7xl leading-[1.02]">
+          Babak Heydari
+        </h1>
+        <p class="mt-6 text-lg md:text-xl text-ink-soft max-w-prose">
+          Professor of Mechanical and Industrial Engineering & Network Science,
+          Northeastern University
+        </p>
+        <p class="mt-1 text-base md:text-lg text-ink-muted max-w-prose">
+          Director, MAGICS Lab
+        </p>
+
+        <div class="mt-8 md:mt-10 space-y-5 text-base md:text-lg leading-relaxed text-ink max-w-prose">
+          <p>
+            My research integrates systems engineering, network science,
+            artificial intelligence, and management to study the modeling,
+            design, and governance of complex sociotechnical systems. A central
+            theme running through it is how to align centralized design and
+            governance interventions with decentralized adaptation, strategic
+            behavior, and emergent collective dynamics — how top-down structure
+            and bottom-up behavior actually meet in real systems, and how to
+            design at that seam.
+          </p>
+          <p>
+            I trained as an electrical engineer at UC Berkeley, where my
+            doctoral work was on millimeter-wave integrated circuits, and spent
+            several years in Silicon Valley building RF and wireless startups
+            before turning to sociotechnical systems. That earlier background
+            still shapes how I approach the current work: I look for the
+            underlying structural mechanisms behind complex behavior, and I
+            care that models remain both formally rigorous and empirically
+            grounded.
+          </p>
+        </div>
+
+        <p class="mt-8 md:mt-10 text-sm text-ink-soft flex flex-wrap items-center gap-x-1 gap-y-2">
+          {
+            inlineLinks.map((l, i) => (
+              <>
+                {i > 0 && <span class="text-ink-muted">·</span>}
+                <a
+                  href={l.href}
+                  class="link-editorial no-underline hover:underline"
+                  {...(l.external
+                    ? { target: "_blank", rel: "noopener" }
+                    : {})}
+                >
+                  {l.label}
+                </a>
+              </>
+            ))
+          }
+        </p>
+      </div>
+
+      <div class="md:col-span-2" data-reveal style="--reveal-delay: 120ms">
+        <img
+          src="/images/headshot.jpg"
+          alt="Portrait of Babak Heydari."
+          width="800"
+          height="1000"
+          loading="eager"
+          decoding="async"
+          class="w-full max-w-sm md:max-w-none mx-auto md:mx-0"
+        />
+      </div>
+    </div>
+  </div>
+</section>

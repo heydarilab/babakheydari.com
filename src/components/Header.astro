@@ -1,0 +1,102 @@
+---
+/**
+ * Sticky top nav. Left: name in display serif. Right: section anchors.
+ * The active section is underlined via aria-current, set by the scrollspy
+ * in BaseLayout. CV opens the PDF in a new tab.
+ */
+const links = [
+  { href: "#about", label: "About" },
+  { href: "#research", label: "Research" },
+  { href: "#lab", label: "Lab" },
+  { href: "#leadership", label: "Leadership" },
+  { href: "#teaching", label: "Teaching" },
+  { href: "#publications", label: "Publications" },
+  { href: "#talks", label: "Talks" },
+];
+---
+
+<header
+  class="sticky top-0 z-40 bg-cream/85 backdrop-blur supports-[backdrop-filter]:bg-cream/70 border-b border-rule/60"
+>
+  <nav
+    aria-label="Primary"
+    class="max-w-page mx-auto px-6 md:px-10 h-16 flex items-center justify-between"
+  >
+    <a
+      href="#about"
+      class="font-display text-lg md:text-xl text-ink hover:text-teal transition-colors"
+    >
+      Babak Heydari
+    </a>
+
+    <ul class="hidden md:flex items-center gap-7 text-sm">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} data-nav-link class="nav-link">
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a
+          href="/cv/Heydari_CV.pdf"
+          target="_blank"
+          rel="noopener"
+          class="nav-link"
+        >
+          CV
+        </a>
+      </li>
+    </ul>
+
+    <button
+      id="nav-toggle"
+      type="button"
+      aria-controls="nav-panel"
+      aria-expanded="false"
+      class="md:hidden inline-flex items-center justify-center w-10 h-10 -mr-2 text-ink"
+    >
+      <span class="sr-only">Toggle navigation</span>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.6"
+        class="w-6 h-6"
+      >
+        <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+  </nav>
+
+  <div id="nav-panel" class="hidden md:hidden border-t border-rule/60">
+    <ul class="max-w-page mx-auto px-6 py-4 flex flex-col gap-3 text-sm">
+      {
+        links.map((l) => (
+          <li>
+            <a
+              href={l.href}
+              data-nav-link
+              class="block py-1 text-ink-soft hover:text-ink"
+            >
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a
+          href="/cv/Heydari_CV.pdf"
+          target="_blank"
+          rel="noopener"
+          class="block py-1 text-ink-soft hover:text-ink"
+        >
+          CV
+        </a>
+      </li>
+    </ul>
+  </div>
+</header>

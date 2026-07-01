@@ -1,0 +1,43 @@
+---
+/**
+ * Slim contact footer. No section heading — just two lines of quiet text
+ * separated by middots, echoing the inline link row in the hero.
+ */
+const middot = " · ";
+---
+
+<footer class="border-t border-rule/60 mt-24 md:mt-32">
+  <div class="max-w-page mx-auto px-6 md:px-10 py-10 text-sm text-ink-soft space-y-2">
+    <p>
+      <a href="mailto:heydari@northeastern.edu" class="hover:text-teal transition-colors">
+        heydari@northeastern.edu
+      </a>
+      {middot}Department of Mechanical and Industrial Engineering
+      {middot}Network Science Institute
+      {middot}Institute for Experiential AI
+      {middot}Northeastern University, Boston, MA
+    </p>
+    <p>
+      <a
+        href="https://scholar.google.com/citations?user=JT9g8lAAAAAJ&hl=en"
+        class="hover:text-teal transition-colors"
+        rel="noopener"
+        target="_blank">Google Scholar</a
+      >
+      {middot}
+      <a
+        href="https://coe.northeastern.edu/people/heydari-babak/"
+        class="hover:text-teal transition-colors"
+        rel="noopener"
+        target="_blank">Northeastern</a
+      >
+      {middot}
+      <a
+        href="https://www.networkscienceinstitute.org/people/babak-heydari"
+        class="hover:text-teal transition-colors"
+        rel="noopener"
+        target="_blank">Network Science Institute</a
+      >
+    </p>
+  </div>
+</footer>
